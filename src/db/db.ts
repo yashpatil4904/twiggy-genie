@@ -42,7 +42,28 @@ async function openPglite(dir: string): Promise<Db> {
 }
 
 function openPg(url: string): Db {
-  const pool = new pg.Pool({ connectionString: url, max: 10 });
+  const host = (() => {
+    try {
+      return new URL(url).hostname;
+    } catch {
+      return "";
+    }
+  })();
+  // Hosted Postgres (Supabase, Neon, etc.) expects TLS; idle connections are often reset without it.
+  const ssl =
+    host.includes("supabase") || host.includes("neon.tech")
+      ? { rejectUnauthorized: false }
+      : undefined;
+  const pool = new pg.Pool({
+    connectionString: url,
+    max: 10,
+    ssl,
+    idleTimeoutMillis: 20_000,
+    connectionTimeoutMillis: 15_000,
+  });
+  // A dropped idle connection must not take down the whole HTTP server.
+  pool.on("error", (error) => console.error("postgres pool:", error.message));
+
   return {
     async query(sql, params) {
       return (await pool.query(sql, params as any[])).rows;
