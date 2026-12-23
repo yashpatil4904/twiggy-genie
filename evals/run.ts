@@ -112,7 +112,12 @@ async function runIntent(intent: (typeof intents)[number]) {
     transcript.push({
       user: message,
       genie: reply,
-      tools: events.filter((e) => e.type === "tool_result").map((e) => `${e.name}${e.ok ? "" : ` (${e.result.error})`}`),
+      tools: events
+        .filter((e) => e.type === "tool_call")
+        .map((call) => {
+          const result = events.find((e) => e.type === "tool_result" && e.id === call.id);
+          return `${call.name} ${JSON.stringify(call.args)}${result?.ok ? "" : ` (${result?.result.error})`}`;
+        }),
     });
     return reply;
   };

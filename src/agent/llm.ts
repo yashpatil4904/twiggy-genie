@@ -34,7 +34,8 @@ export type Llm = (request: {
 export function openAiLlm(): Llm | null {
   const { apiKey, baseUrl, model } = config.llm;
   if (!apiKey || !model) return null;
-  const client = new OpenAI({ apiKey, baseURL: baseUrl, maxRetries: 4, timeout: 60_000 });
+  // Retries wait as long as the provider asks, which matters on rate-limited free tiers.
+  const client = new OpenAI({ apiKey, baseURL: baseUrl, maxRetries: 8, timeout: 60_000 });
 
   return async ({ messages, tools, onText }) => {
     const stream = await client.chat.completions.create({
@@ -42,6 +43,7 @@ export function openAiLlm(): Llm | null {
       messages: messages as any,
       tools,
       temperature: 0.2,
+      ...(config.llm.reasoningEffort ? { reasoning_effort: config.llm.reasoningEffort as "low" } : {}),
       stream: true,
       stream_options: { include_usage: true },
     });

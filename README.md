@@ -10,7 +10,13 @@ Design notes are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Run it
 
-Needs Node 22 or newer. No database to install: without `DATABASE_URL` it uses embedded Postgres in `.data/`.
+Needs Node 22 or newer. Without a valid `DATABASE_URL`, the app uses embedded Postgres in `.data/`.
+
+### Database (Supabase)
+
+`DATABASE_URL` must be a **Postgres connection string** (`postgresql://...`), not the `https://xxx.supabase.co` project URL. In Supabase: **Connect → Session pooler**, copy the URI, and replace `[YOUR-PASSWORD]` with your database password. You do **not** need the anon or service-role API keys for this app.
+
+If `DATABASE_URL` is wrong or empty, everything still runs locally on PGlite; carts and orders reset when the process restarts.
 
 ```bash
 npm install
@@ -19,7 +25,20 @@ npm run build
 npm start               # http://localhost:3000
 ```
 
-The Commerce API and MCP server work without an LLM key. Only the Genie chat needs one. Any OpenAI-compatible endpoint with tool calling works (Gemini, Groq, OpenRouter).
+The Commerce API and MCP server work without an LLM key. Only the Genie chat needs one.
+
+**Groq (free tier, tested):**
+
+```env
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_API_KEY=gsk_...
+LLM_MODEL=openai/gpt-oss-120b
+LLM_REASONING_EFFORT=low
+LLM_PRICE_IN=0.15
+LLM_PRICE_OUT=0.60
+```
+
+Use `npm run eval -- --delay 9000` on the free tier to stay under rate limits (100 requests/min, 8k tokens/min on tool-heavy turns).
 
 For UI development, run `npm run dev` and `npx vite web` side by side.
 

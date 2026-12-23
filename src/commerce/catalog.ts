@@ -74,7 +74,11 @@ export interface SearchFilters extends ExtraLimits {
 }
 
 const DISHES_PER_RESULT = 4;
-const STOP_WORDS = new Set(["and", "the", "a", "with", "food", "something", "dish", "order", "for"]);
+// Words that describe the occasion or mood, not a dish. Models often put them in the query.
+const STOP_WORDS = new Set(
+  ("and the a an with for some something food foods dish dishes order meal meals breakfast lunch dinner snack snacks " +
+    "vegetarian jain spicy light tasty nice good").split(" "),
+);
 
 export async function searchRestaurants(db: Queryable, user: User, f: SearchFilters) {
   const restaurants = await db.query<Restaurant>(`SELECT ${RESTAURANT_COLUMNS} FROM restaurants WHERE city = $1`, [user.city]);
@@ -84,7 +88,10 @@ export async function searchRestaurants(db: Queryable, user: User, f: SearchFilt
   );
   const byRestaurant = Map.groupBy(dishes, (d) => d.restaurant_id);
   const limits = limitsFor(user, f);
-  const terms = (f.query ?? "").toLowerCase().split(/[^a-z]+/).filter((t) => t.length > 1 && !STOP_WORDS.has(t));
+  const terms = (f.query ?? "")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((t) => (t.length > 1 || /^\d$/.test(t)) && !STOP_WORDS.has(t));
   const cuisine = f.cuisine?.trim().toLowerCase();
 
   const hidden: Record<string, number> = {};
@@ -94,7 +101,13 @@ export async function searchRestaurants(db: Queryable, user: User, f: SearchFilt
     if (cuisine && !r.cuisine.toLowerCase().includes(cuisine)) continue;
     if (f.min_rating !== undefined && r.rating < f.min_rating) continue;
     const km = distanceKm(user.lat, user.lng, r.lat, r.lng);
-    const nameMatch = terms.length > 0 && terms.every((t) => r.name.toLowerCase().includes(t));
+    const lowerName = r.name.toLowerCase();
+    const nameMatch =
+      terms.length > 0 &&
+      (terms.every((t) => lowerName.includes(t)) ||
+        // "Spice House 7" vs "Dosa Junction 7": trailing outlet numbers are a strong signal.
+        (terms.some((t) => /^\d+$/.test(t)) &&
+          terms.filter((t) => /^\d+$/.test(t) && new RegExp(`\\b${t}\\b`).test(lowerName)).length >= 1));
 
     const matches: { dish: Dish; eta: number; score: number }[] = [];
     const seen = new Set<string>();

@@ -13,6 +13,7 @@ export const config = {
     baseUrl: process.env.LLM_BASE_URL || "https://generativelanguage.googleapis.com/v1beta/openai/",
     apiKey: process.env.LLM_API_KEY || "",
     model: process.env.LLM_MODEL || "",
+    reasoningEffort: process.env.LLM_REASONING_EFFORT || "",
     priceIn: num(process.env.LLM_PRICE_IN, 0),
     priceOut: num(process.env.LLM_PRICE_OUT, 0),
   },

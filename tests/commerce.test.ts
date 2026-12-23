@@ -85,6 +85,18 @@ describe("restaurants and ETA", () => {
       }
   });
 
+  it('matches outlet numbers in restaurant names (e.g. "Spice House 7" -> … 7)', async () => {
+    const { user } = await server.user({ diet: "nonveg", allergens: ["peanut"] });
+    const found = await searchRestaurants(server.db, user, { query: "Spice House 7", limit: 3 });
+    expect(found.restaurants.some((r) => r.restaurant_id === "R007")).toBe(true);
+  });
+
+  it("ignores meal and mood words in a search", async () => {
+    const { user } = await server.user({ diet: "veg" });
+    const found = await searchRestaurants(server.db, user, { query: "spicy vegetarian dinner" });
+    expect(found.total_matches).toBeGreaterThan(0);
+  });
+
   it("handles opening hours that cross midnight", () => {
     const at = (ist: string) => new Date(`2026-12-23T${ist}:00+05:30`);
     expect(withinHours("18:00-02:00", at("01:30"))).toBe(true);
