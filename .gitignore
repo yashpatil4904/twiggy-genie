@@ -1,0 +1,7 @@
+node_modules/
+web/dist/
+.env
+.data/
+data/raw/
+*.log
+evals/results/*.tmp
