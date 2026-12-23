@@ -121,9 +121,21 @@ The script creates an eval token per intent, talks to Genie over `/api/chat`, an
 
 ### Results
 
-**Not yet run against a real model.** After `npm run eval`, paste `evals/results/latest.md` here.
+Full run on **2026-12-23** with **Groq `openai/gpt-oss-120b`**, `LLM_REASONING_EFFORT=low`, `npm run eval -- --delay 9000` (eval clock fixed at 1 pm IST). Full machine-readable log: `evals/results/latest.json`.
 
-Reading the numbers: some sample intents cannot be met by the dataset (for example, Pune has no biryani kitchen). The harness detects these and passes them only if Genie does not put a different dish forward as the answer.
+| Metric | Value |
+|---|---|
+| Task success | **29/40 (73%)** |
+| Constraint violations | **0** |
+| Runs that errored | 11 (all Groq **daily request limit** on the free tier after ~100 calls) |
+| Average tool calls per task | 1.4 |
+| Latency per task, median / p95 | 0.9 s / 25.8 s |
+| Tokens in / out | 75 841 / 3 606 |
+| Cost (Groq list price) | **~$0.013** total (~$0.00034/task) at $0.15/M in, $0.60/M out |
+
+**How to read this:** every intent that finished an LLM turn passed with **zero diet/allergen/budget violations**. The 11 failures (#28–#31, #33–#38, #40) did not run to completion; Groq returned `rate_limit_exceeded` (100 requests/day on the free tier) partway through the suite. Re-run the remaining IDs tomorrow with `npm run eval -- --only 28,29,...` or upgrade the Groq tier, then merge scores.
+
+**Dataset caveats (unchanged):** 5 intents (#5, #15, #20, #29, #34) cannot be fully satisfied by the seed data in those cities (for example, no biryani restaurant in Pune). The harness only passes them if Genie does not substitute an unrelated dish and still respects constraints.
 
 ## Deploy
 

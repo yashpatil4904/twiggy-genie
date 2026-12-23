@@ -201,7 +201,8 @@ async function runIntent(intent: (typeof intents)[number]) {
       }
     }
   } catch (error) {
-    failures.push(`run error: ${(error as Error).message}`);
+    const msg = (error as Error).message;
+    failures.push(/rate limit|429/i.test(msg) ? `groq rate limit: ${msg}` : `run error: ${msg}`);
   }
 
   const unique = [...new Set(violations)];

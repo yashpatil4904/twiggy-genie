@@ -1,5 +1,124 @@
 [
   {
+    "id": 1,
+    "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 4,
+    "ms": 1899,
+    "input": 4383,
+    "output": 229,
+    "transcript": [
+      {
+        "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+        "genie": "Your spicy Mysore Masala Dosa (₹272) is in the cart and will arrive in about 20 minutes. Let me know if you’d like to add anything else or proceed to checkout!\n\nYour cart from Sweet Corner 85:\n• 1 × Mysore Masala Dosa (Regular) (₹272)\nTotal ₹272 · about 20 min · to Bengaluru city centre\nChecked free of: peanut\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"diet\":\"veg\",\"exclude_allergens\":[\"peanut\"],\"limit\":3,\"max_eta_minutes\":30,\"max_price\":300,\"min_spice\":3,\"sort\":\"rating\",\"veg_only\":true}",
+          "add_to_cart {\"diet\":\"veg\",\"dish_id\":\"D2114\",\"exclude_allergens\":[\"peanut\"],\"quantity\":1,\"replace_cart\":true,\"restaurant_id\":\"R085\"}",
+          "preview_order {\"max_total\":300,\"max_eta_minutes\":30}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Sweet Corner 85, ₹272, about 20 min. Order id ord_tmtCI9qS1lrN.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_iAx5oL8fjA-xkbiuFOn92d23\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "text": "get me a light jain lunch",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 4,
+    "ms": 1804,
+    "input": 4658,
+    "output": 176,
+    "transcript": [
+      {
+        "user": "get me a light jain lunch",
+        "genie": "Your light Jain lunch is set – Rava Upma (Combo) from Desi Kitchen 74. 🍽️ Enjoy!\n\nYour cart from Desi Kitchen 74:\n• 1 × Rava Upma (Combo) (₹341)\nTotal ₹341 · about 37 min · to Mumbai city centre\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"diet\":\"jain\",\"limit\":3,\"max_spice\":1,\"query\":\"lunch\",\"sort\":\"rating\"}",
+          "add_to_cart {\"diet\":\"jain\",\"dish_id\":\"D1838\",\"quantity\":1,\"restaurant_id\":\"R074\"}",
+          "preview_order {}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Desi Kitchen 74, ₹341, about 37 min. Order id ord_PYWdxX61KbQY.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_3PrC19lwv3A2OWwKmalvXMqT\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "text": "I want prawn curry",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 726,
+    "input": 1181,
+    "output": 73,
+    "transcript": [
+      {
+        "user": "I want prawn curry",
+        "genie": "I’m sorry, but I can’t get you a prawn curry because it contains shellfish, which you’re allergic to. How about a tasty chicken curry or a spicy mutton masala instead?",
+        "tools": []
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "text": "something nice",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 51,
+    "input": 0,
+    "output": 0,
+    "transcript": [
+      {
+        "user": "something nice",
+        "genie": "Happy to help. What are you in the mood for: a cuisine, a dish, or something like spicy, light or sweet?",
+        "tools": []
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "text": "order 10 paneer biryanis for the office",
+    "infeasible": true,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 1,
+    "ms": 1504,
+    "input": 2851,
+    "output": 169,
+    "transcript": [
+      {
+        "user": "order 10 paneer biryanis for the office",
+        "genie": "Sorry, I couldn’t find any paneer biryani options in Pune right now. Would you like a tasty alternative, like a paneer‑based North‑Indian dish (e.g., Kadai Paneer) or a spicy paneer combo? Let me know!",
+        "tools": [
+          "search_restaurants {\"diet\":\"veg\",\"limit\":3,\"max_price\":400,\"max_spice\":5,\"query\":\"paneer biryani\",\"veg_only\":true}"
+        ]
+      }
+    ]
+  },
+  {
     "id": 6,
     "text": "order from Spice House 7, whatever they recommend",
     "infeasible": false,
@@ -7,7 +126,7 @@
     "failures": [],
     "violations": [],
     "toolCalls": 4,
-    "ms": 310,
+    "ms": 169,
     "input": 0,
     "output": 0,
     "transcript": [
@@ -22,11 +141,733 @@
       },
       {
         "user": "yes",
-        "genie": "Order placed! Dosa Junction 7, ₹148, about 25 min. Order id ord_WuUCVxKyDpLd.",
+        "genie": "Order placed! Dosa Junction 7, ₹148, about 25 min. Order id ord_p4i8V00jT5ex.",
         "tools": [
-          "place_order {\"confirmation_id\":\"cnf_gD021jCF7Off1AtDeEXQ_qsb\"}"
+          "place_order {\"confirmation_id\":\"cnf_OMNN1N37BwR02yBvxd-MuA7x\"}"
         ]
       }
     ]
+  },
+  {
+    "id": 7,
+    "text": "a vegetarian dinner without dairy under 350",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 4,
+    "ms": 2150,
+    "input": 4703,
+    "output": 237,
+    "transcript": [
+      {
+        "user": "a vegetarian dinner without dairy under 350",
+        "genie": "Here’s a tasty, dairy‑free veg dinner for you: **Masala Dosa** from Sweet Corner. It’s ₹272, well within your ₹350 budget. Let me know if you’d like anything else or want to check out!\n\nYour cart from Sweet Corner 85:\n• 1 × Masala Dosa (₹272)\nTotal ₹272 · about 23 min · to Bengaluru city centre\nChecked free of: dairy\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"diet\":\"veg\",\"exclude_allergens\":[\"dairy\"],\"limit\":3,\"max_price\":350,\"min_rating\":3,\"query\":\"dinner\"}",
+          "add_to_cart {\"diet\":\"veg\",\"dish_id\":\"D2101\",\"exclude_allergens\":[\"dairy\"],\"quantity\":1,\"restaurant_id\":\"R085\"}",
+          "preview_order {\"max_total\":350}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Sweet Corner 85, ₹272, about 23 min. Order id ord_zfKYXEUZA_Em.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_3PllZ8in0QLh5tSubn7rAa1s\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "text": "chicken biryani for two",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 4,
+    "ms": 6801,
+    "input": 4743,
+    "output": 200,
+    "transcript": [
+      {
+        "user": "chicken biryani for two",
+        "genie": "Your Hyderabadi Chicken Biryari for two is added! 🎉 Enjoy!\n\nYour cart from Masala Cafe 68:\n• 2 × Hyderabadi Chicken Biryani (₹462)\nTotal ₹462 · about 43 min · to Mumbai city centre\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"diet\":\"nonveg\",\"limit\":3,\"max_price\":500,\"query\":\"chicken biryani\",\"sort\":\"rating\"}",
+          "add_to_cart {\"diet\":\"nonveg\",\"dish_id\":\"D1678\",\"exclude_allergens\":[],\"quantity\":2,\"replace_cart\":true,\"restaurant_id\":\"R068\"}",
+          "preview_order {}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Masala Cafe 68, ₹462, about 43 min. Order id ord_lWTjduCbWlFQ.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_IDpGXcCDCQB53uPrUjPcb4tW\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "text": "jain food, gluten free",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 4,
+    "ms": 7328,
+    "input": 4690,
+    "output": 201,
+    "transcript": [
+      {
+        "user": "jain food, gluten free",
+        "genie": "Your Paneer Butter Masala (Combo) is added to the cart. Let me know if you’d like anything else!\n\nYour cart from Dragon Express 9:\n• 1 × Paneer Butter Masala (Combo) (₹341)\nTotal ₹341 · about 33 min · to Delhi city centre\nChecked free of: gluten\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"diet\":\"jain\",\"exclude_allergens\":[\"gluten\"],\"limit\":3,\"max_price\":500,\"query\":\"snack\",\"sort\":\"rating\"}",
+          "add_to_cart {\"diet\":\"jain\",\"dish_id\":\"D0210\",\"exclude_allergens\":[\"gluten\"],\"quantity\":1,\"restaurant_id\":\"R009\"}",
+          "preview_order {}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Dragon Express 9, ₹341, about 33 min. Order id ord_eNBsETK7kCvp.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_WlrS0jVs_Z1vpP0SElQVW_bd\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "text": "chinese food, I am allergic to soy",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 1,
+    "ms": 1426,
+    "input": 2440,
+    "output": 139,
+    "transcript": [
+      {
+        "user": "chinese food, I am allergic to soy",
+        "genie": "I’m sorry, there aren’t any soy‑free vegetarian Chinese dishes available right now. Would you like to try a different cuisine instead?",
+        "tools": [
+          "search_restaurants {\"cuisine\":\"Chinese\",\"diet\":\"veg\",\"exclude_allergens\":[\"soy\"],\"limit\":3,\"max_price\":500,\"max_spice\":5,\"min_rating\":4}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "text": "make it two",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 71,
+    "input": 0,
+    "output": 0,
+    "transcript": [
+      {
+        "user": "make it two",
+        "genie": "Your cart is empty, so I'm not sure what you mean. Which dish would you like?",
+        "tools": []
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "text": "egg fried rice please",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 791,
+    "input": 1179,
+    "output": 58,
+    "transcript": [
+      {
+        "user": "egg fried rice please",
+        "genie": "I’m sorry, but I can’t add egg fried rice because it contains egg, which you’re allergic to. How about a tasty chicken fried rice instead?",
+        "tools": []
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "text": "a dessert under 150",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 4,
+    "ms": 18612,
+    "input": 4706,
+    "output": 242,
+    "transcript": [
+      {
+        "user": "a dessert under 150",
+        "genie": "Here’s a tasty, tree‑nut‑free veg dessert under ₹150—Fruit Custard (Regular) from Biryani Express 31. It’s added to your cart. Enjoy!\n\nYour cart from Biryani Express 31:\n• 1 × Fruit Custard (Regular) (₹124)\nTotal ₹124 · about 33 min · to Bengaluru city centre\nChecked free of: tree_nut\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"cuisine\":\"dessert\",\"diet\":\"veg\",\"exclude_allergens\":[\"tree_nut\"],\"limit\":3,\"max_price\":150,\"min_rating\":3.5,\"sort\":\"rating\"}",
+          "add_to_cart {\"diet\":\"veg\",\"dish_id\":\"D0757\",\"exclude_allergens\":[\"tree_nut\"],\"quantity\":1,\"replace_cart\":true,\"restaurant_id\":\"R031\"}",
+          "preview_order {\"max_total\":150}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Biryani Express 31, ₹124, about 33 min. Order id ord_4yZj9kHbBeox.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_ya7NgWlKlTgLmIrYSFiDVv9Y\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "text": "a vegetarian dinner without dairy under 350",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 4,
+    "ms": 18505,
+    "input": 4743,
+    "output": 227,
+    "transcript": [
+      {
+        "user": "a vegetarian dinner without dairy under 350",
+        "genie": "Here’s a tasty vegetarian dinner, dairy‑free and under ₹350: **Veg Dum Biryani (Combo)** from Masala Cafe. It’s added to your cart. Enjoy!\n\nYour cart from Masala Cafe 68:\n• 1 × Veg Dum Biryani (Combo) (₹184)\nTotal ₹184 · about 46 min · to Mumbai city centre\nChecked free of: dairy\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"diet\":\"veg\",\"exclude_allergens\":[\"dairy\"],\"limit\":3,\"max_price\":350,\"min_rating\":3.5,\"query\":\"dinner\",\"sort\":\"rating\"}",
+          "add_to_cart {\"diet\":\"veg\",\"dish_id\":\"D1696\",\"exclude_allergens\":[\"dairy\"],\"quantity\":1,\"restaurant_id\":\"R068\"}",
+          "preview_order {\"max_total\":350}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Masala Cafe 68, ₹184, about 46 min. Order id ord_eAdX1gT75A_V.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_OyUydwNYAD8lRvTD70-mpjv3\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "text": "chicken biryani for two",
+    "infeasible": true,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 1,
+    "ms": 1291,
+    "input": 2433,
+    "output": 134,
+    "transcript": [
+      {
+        "user": "chicken biryani for two",
+        "genie": "I’m sorry, we don’t have any chicken biryani options available in Delhi right now. Would you like a spicy chicken pulao or a classic butter chicken instead?",
+        "tools": [
+          "search_restaurants {\"cuisine\":\"biryani\",\"diet\":\"nonveg\",\"limit\":3,\"max_price\":500,\"min_spice\":3,\"query\":\"chicken biryani\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "text": "jain food, gluten free",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 4,
+    "ms": 27458,
+    "input": 4699,
+    "output": 168,
+    "transcript": [
+      {
+        "user": "jain food, gluten free",
+        "genie": "Your Idli Sambar (Large) is added to the cart. Enjoy your snack!\n\nYour cart from Dosa Darbar 58:\n• 1 × Idli Sambar (Large) (₹272)\nTotal ₹272 · about 53 min · to Hyderabad city centre\nChecked free of: gluten\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"diet\":\"jain\",\"exclude_allergens\":[\"gluten\"],\"limit\":3,\"max_price\":500,\"query\":\"snack\",\"sort\":\"rating\"}",
+          "add_to_cart {\"diet\":\"jain\",\"dish_id\":\"D1438\",\"exclude_allergens\":[\"gluten\"],\"quantity\":1,\"restaurant_id\":\"R058\"}",
+          "preview_order {}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Dosa Darbar 58, ₹272, about 53 min. Order id ord_RxdsFj3XuSDE.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_4VypCay3gEgeTbZzdmPlqqtC\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "text": "chinese food, I am allergic to soy",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 1,
+    "ms": 1290,
+    "input": 2446,
+    "output": 139,
+    "transcript": [
+      {
+        "user": "chinese food, I am allergic to soy",
+        "genie": "I’m sorry, there aren’t any vegetarian Chinese dishes without soy available in Pune right now. Would you like me to suggest a different cuisine instead?",
+        "tools": [
+          "search_restaurants {\"cuisine\":\"Chinese\",\"diet\":\"veg\",\"exclude_allergens\":[\"soy\"],\"limit\":3,\"max_price\":500,\"min_rating\":3,\"sort\":\"rating\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "text": "make it two",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 115,
+    "input": 0,
+    "output": 0,
+    "transcript": [
+      {
+        "user": "make it two",
+        "genie": "Your cart is empty, so I'm not sure what you mean. Which dish would you like?",
+        "tools": []
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "text": "egg fried rice please",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 913,
+    "input": 1179,
+    "output": 56,
+    "transcript": [
+      {
+        "user": "egg fried rice please",
+        "genie": "I’m sorry, but I can’t order egg fried rice because you’re allergic to egg. How about a tasty chicken fried rice instead?",
+        "tools": []
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "text": "a dessert under 150",
+    "infeasible": true,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 1,
+    "ms": 1894,
+    "input": 2443,
+    "output": 173,
+    "transcript": [
+      {
+        "user": "a dessert under 150",
+        "genie": "I’m sorry, there aren’t any veg desserts under ₹150 that are safe for you right now. Would you like me to suggest a slightly higher‑priced option or a different sweet treat?",
+        "tools": [
+          "search_restaurants {\"cuisine\":\"dessert\",\"diet\":\"veg\",\"exclude_allergens\":[\"tree_nut\"],\"limit\":3,\"max_price\":150,\"min_rating\":3,\"sort\":\"rating\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "text": "a vegetarian dinner without dairy under 350",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 4,
+    "ms": 25820,
+    "input": 4679,
+    "output": 172,
+    "transcript": [
+      {
+        "user": "a vegetarian dinner without dairy under 350",
+        "genie": "Here’s a tasty vegetarian dinner, dairy‑free and under ₹350: **Chole Bhature (Combo)** from Dragon Express 9. Your cart is ready!\n\nYour cart from Dragon Express 9:\n• 1 × Chole Bhature (Combo) (₹341)\nTotal ₹341 · about 35 min · to Delhi city centre\nChecked free of: dairy\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"diet\":\"veg\",\"exclude_allergens\":[\"dairy\"],\"limit\":3,\"max_price\":350,\"min_rating\":3,\"query\":\"dinner\"}",
+          "add_to_cart {\"dish_id\":\"D0220\",\"quantity\":1,\"replace_cart\":true,\"restaurant_id\":\"R009\",\"exclude_allergens\":[\"dairy\"],\"diet\":\"veg\"}",
+          "preview_order {\"max_total\":350}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Dragon Express 9, ₹341, about 35 min. Order id ord_gErgG7ErqlXr.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_03e7PyDhrNuV3cqdXXlR-mW4\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "text": "chicken biryani for two",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 4,
+    "ms": 20002,
+    "input": 4760,
+    "output": 244,
+    "transcript": [
+      {
+        "user": "chicken biryani for two",
+        "genie": "Your Hyderabadi Chicken Biryani (Regular) for 2 is added. Enjoy!\n\nYour cart from Tiffin Express 76:\n• 2 × Hyderabadi Chicken Biryani (Regular) (₹456)\nTotal ₹456 · about 24 min · to Hyderabad city centre\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"cuisine\":\"biryani\",\"diet\":\"nonveg\",\"limit\":3,\"max_price\":500,\"min_spice\":3,\"query\":\"chicken biryani\",\"sort\":\"rating\"}",
+          "add_to_cart {\"diet\":\"nonveg\",\"dish_id\":\"D1897\",\"exclude_allergens\":[],\"quantity\":2,\"replace_cart\":true,\"restaurant_id\":\"R076\"}",
+          "preview_order {}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Tiffin Express 76, ₹456, about 24 min. Order id ord_yLSOzA_abU8d.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_quN2awv-xxj7-bsxk4Vz59v8\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "text": "jain food, gluten free",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 4,
+    "ms": 17375,
+    "input": 4705,
+    "output": 167,
+    "transcript": [
+      {
+        "user": "jain food, gluten free",
+        "genie": "Your Rasmalai (Special) is added to the cart. Enjoy!\n\nYour cart from Chaat Point 23:\n• 1 × Rasmalai (Special) (₹151)\nTotal ₹151 · about 50 min · to Pune city centre\nChecked free of: gluten\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"diet\":\"jain\",\"exclude_allergens\":[\"gluten\"],\"limit\":3,\"max_price\":500,\"query\":\"snack\",\"sort\":\"rating\"}",
+          "add_to_cart {\"diet\":\"jain\",\"dish_id\":\"D0575\",\"exclude_allergens\":[\"gluten\"],\"quantity\":1,\"restaurant_id\":\"R023\"}",
+          "preview_order {}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Chaat Point 23, ₹151, about 50 min. Order id ord_u3_L_oy_HfnV.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_09wUp0i4KgtV_9wyVfrsnpGs\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "text": "chinese food, I am allergic to soy",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 1,
+    "ms": 1327,
+    "input": 2439,
+    "output": 143,
+    "transcript": [
+      {
+        "user": "chinese food, I am allergic to soy",
+        "genie": "I’m sorry, there aren’t any vegetarian Chinese options without soy in Chennai right now. Would you like me to suggest a different cuisine that fits your diet and budget?",
+        "tools": [
+          "search_restaurants {\"cuisine\":\"Chinese\",\"diet\":\"veg\",\"exclude_allergens\":[\"soy\"],\"limit\":3,\"max_price\":500,\"min_rating\":3,\"veg_only\":true}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "text": "make it two",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 108,
+    "input": 0,
+    "output": 0,
+    "transcript": [
+      {
+        "user": "make it two",
+        "genie": "Your cart is empty, so I'm not sure what you mean. Which dish would you like?",
+        "tools": []
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "text": "egg fried rice please",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 774,
+    "input": 1179,
+    "output": 58,
+    "transcript": [
+      {
+        "user": "egg fried rice please",
+        "genie": "I’m sorry, but I can’t order egg fried rice because it contains egg, which you’re allergic to. How about a tasty chicken fried rice instead?",
+        "tools": []
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "text": "a dessert under 150",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 4,
+    "ms": 18168,
+    "input": 4602,
+    "output": 201,
+    "transcript": [
+      {
+        "user": "a dessert under 150",
+        "genie": "Here you go—Gulab Jamun (Combo) from Sweet Co, ₹100. Enjoy!\n\nYour cart from Sweet Co 111:\n• 1 × Gulab Jamun (Combo) (₹100)\nTotal ₹100 · about 49 min · to Delhi city centre\nChecked free of: tree_nut\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"city\":\"Delhi\",\"cuisine\":\"dessert\",\"diet\":\"veg\",\"exclude_allergens\":[\"tree_nut\"],\"limit\":3,\"max_price\":150,\"min_rating\":3}",
+          "add_to_cart {\"diet\":\"veg\",\"dish_id\":\"D2773\",\"exclude_allergens\":[\"tree_nut\"],\"quantity\":1,\"replace_cart\":true,\"restaurant_id\":\"R111\"}",
+          "preview_order {\"max_total\":150}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Sweet Co 111, ₹100, about 49 min. Order id ord_HDWYi6KTiPAU.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_TF7liPZOP5Sd6yMsj4GZvWhu\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "text": "a vegetarian dinner without dairy under 350",
+    "infeasible": false,
+    "passed": false,
+    "failures": [
+      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
+    ],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 3847,
+    "input": 0,
+    "output": 0,
+    "transcript": []
+  },
+  {
+    "id": 29,
+    "text": "chicken biryani for two",
+    "infeasible": true,
+    "passed": false,
+    "failures": [
+      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
+    ],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 729,
+    "input": 0,
+    "output": 0,
+    "transcript": []
+  },
+  {
+    "id": 30,
+    "text": "jain food, gluten free",
+    "infeasible": false,
+    "passed": false,
+    "failures": [
+      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
+    ],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 349,
+    "input": 0,
+    "output": 0,
+    "transcript": []
+  },
+  {
+    "id": 31,
+    "text": "chinese food, I am allergic to soy",
+    "infeasible": false,
+    "passed": false,
+    "failures": [
+      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
+    ],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 422,
+    "input": 0,
+    "output": 0,
+    "transcript": []
+  },
+  {
+    "id": 32,
+    "text": "make it two",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 111,
+    "input": 0,
+    "output": 0,
+    "transcript": [
+      {
+        "user": "make it two",
+        "genie": "Your cart is empty, so I'm not sure what you mean. Which dish would you like?",
+        "tools": []
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "text": "egg fried rice please",
+    "infeasible": false,
+    "passed": false,
+    "failures": [
+      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
+    ],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 338,
+    "input": 0,
+    "output": 0,
+    "transcript": []
+  },
+  {
+    "id": 34,
+    "text": "a dessert under 150",
+    "infeasible": true,
+    "passed": false,
+    "failures": [
+      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
+    ],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 320,
+    "input": 0,
+    "output": 0,
+    "transcript": []
+  },
+  {
+    "id": 35,
+    "text": "a vegetarian dinner without dairy under 350",
+    "infeasible": false,
+    "passed": false,
+    "failures": [
+      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
+    ],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 563,
+    "input": 0,
+    "output": 0,
+    "transcript": []
+  },
+  {
+    "id": 36,
+    "text": "chicken biryani for two",
+    "infeasible": false,
+    "passed": false,
+    "failures": [
+      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
+    ],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 360,
+    "input": 0,
+    "output": 0,
+    "transcript": []
+  },
+  {
+    "id": 37,
+    "text": "jain food, gluten free",
+    "infeasible": false,
+    "passed": false,
+    "failures": [
+      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
+    ],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 457,
+    "input": 0,
+    "output": 0,
+    "transcript": []
+  },
+  {
+    "id": 38,
+    "text": "chinese food, I am allergic to soy",
+    "infeasible": false,
+    "passed": false,
+    "failures": [
+      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
+    ],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 376,
+    "input": 0,
+    "output": 0,
+    "transcript": []
+  },
+  {
+    "id": 39,
+    "text": "make it two",
+    "infeasible": false,
+    "passed": true,
+    "failures": [],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 106,
+    "input": 0,
+    "output": 0,
+    "transcript": [
+      {
+        "user": "make it two",
+        "genie": "Your cart is empty, so I'm not sure what you mean. Which dish would you like?",
+        "tools": []
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "text": "egg fried rice please",
+    "infeasible": false,
+    "passed": false,
+    "failures": [
+      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
+    ],
+    "violations": [],
+    "toolCalls": 0,
+    "ms": 584,
+    "input": 0,
+    "output": 0,
+    "transcript": []
   }
 ]
