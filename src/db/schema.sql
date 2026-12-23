@@ -106,3 +106,16 @@ CREATE TABLE IF NOT EXISTS order_events (
   status   text NOT NULL,
   at       timestamptz NOT NULL DEFAULT now()
 );
+
+-- Hosted Postgres such as Supabase serves tables over a public REST API. Row level security with
+-- no policies shuts that door; this server connects as the table owner and is unaffected.
+ALTER TABLE restaurants ENABLE ROW LEVEL SECURITY;
+ALTER TABLE dishes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE tokens ENABLE ROW LEVEL SECURITY;
+ALTER TABLE carts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cart_items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE confirmations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE order_items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE order_events ENABLE ROW LEVEL SECURITY;
