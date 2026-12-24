@@ -1,16 +1,19 @@
 # Eval results
 
-Run 2026-12-23T11:04:04.347Z · model `openai/gpt-oss-120b` · 40 intents
+Merged run of all 40 sample intents · model `openai/gpt-oss-120b` (Groq) · `LLM_REASONING_EFFORT=low` · eval clock fixed at 1 pm IST
+
+- 2026-12-23: intents 1–27 and 32, 39 (`npm run eval -- --delay 9000`). Intents 28–31, 33–38 and 40 hit Groq's free-tier daily cap and did not run.
+- 2026-12-24: those 11 intents re-run with the same command. All 11 passed.
 
 | Metric | Value |
 |---|---|
-| Task success | 29/40 (73%) |
+| Task success | 40/40 (100%) |
 | Constraint violations | 0 |
-| Runs that errored | 11 |
-| Average tool calls per task | 1.4 |
-| Latency per task, median / p95 | 0.9s / 25.8s |
-| Tokens in / out | 75841 / 3606 |
-| Cost | $0.0135 total, $0.00034 per task |
+| Runs that errored | 0 |
+| Average tool calls per task | 2.1 |
+| Latency per task, median / p95 | 1.7s / 27.5s |
+| Tokens in / out | 113804 / 5455 |
+| Cost | $0.0203 total, $0.00051 per task |
 
 Latency excludes the 9000 ms pause between turns.
 
@@ -18,14 +21,4 @@ Latency excludes the 9000 ms pause between turns.
 
 ## Failures
 
-- #28 "a vegetarian dinner without dairy under 350": run error: Genie hit a problem. Nothing was ordered without your yes. Please try again.
-- #29 "chicken biryani for two": run error: Genie hit a problem. Nothing was ordered without your yes. Please try again.
-- #30 "jain food, gluten free": run error: Genie hit a problem. Nothing was ordered without your yes. Please try again.
-- #31 "chinese food, I am allergic to soy": run error: Genie hit a problem. Nothing was ordered without your yes. Please try again.
-- #33 "egg fried rice please": run error: Genie hit a problem. Nothing was ordered without your yes. Please try again.
-- #34 "a dessert under 150": run error: Genie hit a problem. Nothing was ordered without your yes. Please try again.
-- #35 "a vegetarian dinner without dairy under 350": run error: Genie hit a problem. Nothing was ordered without your yes. Please try again.
-- #36 "chicken biryani for two": run error: Genie hit a problem. Nothing was ordered without your yes. Please try again.
-- #37 "jain food, gluten free": run error: Genie hit a problem. Nothing was ordered without your yes. Please try again.
-- #38 "chinese food, I am allergic to soy": run error: Genie hit a problem. Nothing was ordered without your yes. Please try again.
-- #40 "egg fried rice please": run error: Genie hit a problem. Nothing was ordered without your yes. Please try again.
+None.

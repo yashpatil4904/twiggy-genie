@@ -14,7 +14,7 @@ Needs Node 22 or newer. Without a valid `DATABASE_URL`, the app uses embedded Po
 
 ### Database (Supabase)
 
-`DATABASE_URL` must be a **Postgres connection string** (`postgresql://...`), not the `https://xxx.supabase.co` project URL. In Supabase: **Connect → Session pooler**, copy the URI, and replace `[YOUR-PASSWORD]` with your database password. You do **not** need the anon or service-role API keys for this app.
+`DATABASE_URL` must be a **Postgres connection string** (`postgresql://...`), not the `https://xxx.supabase.co` project URL. In Supabase: **Connect**, copy either the **direct** URI (`db.<project>.supabase.co:5432`) or the **Session pooler** URI, and replace the password placeholder with your database password. You do **not** need the anon or service-role API keys for this app. On hosts that cannot use the direct URI, use the pooler.
 
 If `DATABASE_URL` is wrong or empty, everything still runs locally on PGlite; carts and orders reset when the process restarts.
 
@@ -121,21 +121,26 @@ The script creates an eval token per intent, talks to Genie over `/api/chat`, an
 
 ### Results
 
-Full run on **2026-12-23** with **Groq `openai/gpt-oss-120b`**, `LLM_REASONING_EFFORT=low`, `npm run eval -- --delay 9000` (eval clock fixed at 1 pm IST). Full machine-readable log: `evals/results/latest.json`.
+Groq **`openai/gpt-oss-120b`**, `LLM_REASONING_EFFORT=low`, `npm run eval -- --delay 9000`, eval clock fixed at 1 pm IST. Full log: `evals/results/latest.json`.
+
+The free tier allows 100 requests/day, so the suite finished across two days:
+
+- **2026-12-23:** intents 1–27, 32 and 39 completed. Intents 28–31, 33–38 and 40 hit the daily cap and did not run.
+- **2026-12-24:** those 11 intents were re-run. All 11 passed.
 
 | Metric | Value |
 |---|---|
-| Task success | **29/40 (73%)** |
+| Task success | **40/40 (100%)** |
 | Constraint violations | **0** |
-| Runs that errored | 11 (all Groq **daily request limit** on the free tier after ~100 calls) |
-| Average tool calls per task | 1.4 |
-| Latency per task, median / p95 | 0.9 s / 25.8 s |
-| Tokens in / out | 75 841 / 3 606 |
-| Cost (Groq list price) | **~$0.013** total (~$0.00034/task) at $0.15/M in, $0.60/M out |
+| Runs that errored | 0 |
+| Average tool calls per task | 2.1 |
+| Latency per task, median / p95 | 1.7 s / 27.5 s |
+| Tokens in / out | 113 804 / 5 455 |
+| Cost (Groq list price) | **~$0.020** total (~$0.00051/task) at $0.15/M in, $0.60/M out |
 
-**How to read this:** every intent that finished an LLM turn passed with **zero diet/allergen/budget violations**. The 11 failures (#28–#31, #33–#38, #40) did not run to completion; Groq returned `rate_limit_exceeded` (100 requests/day on the free tier) partway through the suite. Re-run the remaining IDs tomorrow with `npm run eval -- --only 28,29,...` or upgrade the Groq tier, then merge scores.
+**Dataset caveats:** 5 intents (#5, #15, #20, #29, #34) cannot be fully satisfied by the seed data in those cities (for example, no biryani restaurant in Pune). The harness only passes them if Genie does not substitute an unrelated dish and still respects constraints.
 
-**Dataset caveats (unchanged):** 5 intents (#5, #15, #20, #29, #34) cannot be fully satisfied by the seed data in those cities (for example, no biryani restaurant in Pune). The harness only passes them if Genie does not substitute an unrelated dish and still respects constraints.
+**Earlier failures, later fixed:** a search for `"dinner"` matched no dishes, so intent 7 failed. Meal and mood words are now ignored in search. `"Spice House 7"` did not match restaurant R007 because single-digit numbers were dropped from search terms; outlet numbers are now kept, and Genie handles `order from …` in code.
 
 ## Deploy
 

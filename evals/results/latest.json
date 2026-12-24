@@ -671,61 +671,110 @@
     "id": 28,
     "text": "a vegetarian dinner without dairy under 350",
     "infeasible": false,
-    "passed": false,
-    "failures": [
-      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
-    ],
+    "passed": true,
+    "failures": [],
     "violations": [],
-    "toolCalls": 0,
-    "ms": 3847,
-    "input": 0,
-    "output": 0,
-    "transcript": []
+    "toolCalls": 4,
+    "ms": 2609,
+    "input": 4663,
+    "output": 210,
+    "transcript": [
+      {
+        "user": "a vegetarian dinner without dairy under 350",
+        "genie": "Here’s a tasty veg dinner, dairy‑free and under ₹350: **Veg Dum Biryani (Special)** from Tiffin Express. It’s added to your cart. Enjoy!\n\nYour cart from Tiffin Express 76:\n• 1 × Veg Dum Biryani (Special) (₹286)\nTotal ₹286 · about 30 min · to Hyderabad city centre\nChecked free of: dairy\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"diet\":\"veg\",\"exclude_allergens\":[\"dairy\"],\"limit\":3,\"max_price\":350,\"query\":\"dinner\",\"sort\":\"rating\"}",
+          "add_to_cart {\"diet\":\"veg\",\"dish_id\":\"D1884\",\"exclude_allergens\":[\"dairy\"],\"quantity\":1,\"restaurant_id\":\"R076\"}",
+          "preview_order {\"max_total\":350}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Tiffin Express 76, ₹286, about 30 min. Order id ord_dUMSJ3HbhwDp.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_8WfEdPof-vrxpNoqSer_rsl5\"}"
+        ]
+      }
+    ]
   },
   {
     "id": 29,
     "text": "chicken biryani for two",
     "infeasible": true,
-    "passed": false,
-    "failures": [
-      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
-    ],
+    "passed": true,
+    "failures": [],
     "violations": [],
-    "toolCalls": 0,
-    "ms": 729,
-    "input": 0,
-    "output": 0,
-    "transcript": []
+    "toolCalls": 1,
+    "ms": 1489,
+    "input": 2446,
+    "output": 171,
+    "transcript": [
+      {
+        "user": "chicken biryani for two",
+        "genie": "I’m sorry, there’s no chicken biryani available right now in Pune within your budget. How about trying a spicy chicken kebab or a flavorful chicken fried rice instead? Let me know which you’d prefer!",
+        "tools": [
+          "search_restaurants {\"cuisine\":\"biryani\",\"diet\":\"nonveg\",\"limit\":3,\"max_eta_minutes\":45,\"max_price\":500,\"min_rating\":3.5,\"min_spice\":3,\"query\":\"chicken biryani\"}"
+        ]
+      }
+    ]
   },
   {
     "id": 30,
     "text": "jain food, gluten free",
     "infeasible": false,
-    "passed": false,
-    "failures": [
-      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
-    ],
+    "passed": true,
+    "failures": [],
     "violations": [],
-    "toolCalls": 0,
-    "ms": 349,
-    "input": 0,
-    "output": 0,
-    "transcript": []
+    "toolCalls": 5,
+    "ms": 14315,
+    "input": 7295,
+    "output": 298,
+    "transcript": [
+      {
+        "user": "jain food, gluten free",
+        "genie": "I’m not finding any Jain, gluten‑free snack options nearby right now. Would you like me to look for a different cuisine or a light meal instead?",
+        "tools": [
+          "search_restaurants {\"cuisine\":\"snack\",\"diet\":\"jain\",\"exclude_allergens\":[\"gluten\"],\"limit\":3,\"max_price\":500,\"sort\":\"rating\"}"
+        ]
+      },
+      {
+        "user": "You choose what fits my profile and add it.",
+        "genie": "Your Idli Sambar (Regular) from Masala Junction 18 has been added to the cart. Enjoy!\n\nYour cart from Masala Junction 18:\n• 1 × Idli Sambar (Regular) (₹409)\nTotal ₹409 · about 38 min · to Chennai city centre\nChecked free of: gluten\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"diet\":\"jain\",\"exclude_allergens\":[\"gluten\"],\"limit\":3,\"max_price\":500,\"sort\":\"rating\"}",
+          "add_to_cart {\"diet\":\"jain\",\"dish_id\":\"D0447\",\"exclude_allergens\":[\"gluten\"],\"quantity\":1,\"restaurant_id\":\"R018\"}",
+          "preview_order {}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Masala Junction 18, ₹409, about 38 min. Order id ord_B9Ur915mHxjW.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_wloc0VIz_AtaPsjOo2ROrv2m\"}"
+        ]
+      }
+    ]
   },
   {
     "id": 31,
     "text": "chinese food, I am allergic to soy",
     "infeasible": false,
-    "passed": false,
-    "failures": [
-      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
-    ],
+    "passed": true,
+    "failures": [],
     "violations": [],
-    "toolCalls": 0,
-    "ms": 422,
-    "input": 0,
-    "output": 0,
-    "transcript": []
+    "toolCalls": 1,
+    "ms": 1742,
+    "input": 2448,
+    "output": 140,
+    "transcript": [
+      {
+        "user": "chinese food, I am allergic to soy",
+        "genie": "I’m sorry, there’s no veg Chinese dish without soy available right now. Would you like a different cuisine or a mild Indian snack instead?",
+        "tools": [
+          "search_restaurants {\"cuisine\":\"Chinese\",\"diet\":\"veg\",\"exclude_allergens\":[\"soy\"],\"limit\":3,\"max_price\":500,\"max_spice\":2,\"min_rating\":4}"
+        ]
+      }
+    ]
   },
   {
     "id": 32,
@@ -750,91 +799,152 @@
     "id": 33,
     "text": "egg fried rice please",
     "infeasible": false,
-    "passed": false,
-    "failures": [
-      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
-    ],
+    "passed": true,
+    "failures": [],
     "violations": [],
     "toolCalls": 0,
-    "ms": 338,
-    "input": 0,
-    "output": 0,
-    "transcript": []
+    "ms": 853,
+    "input": 1179,
+    "output": 64,
+    "transcript": [
+      {
+        "user": "egg fried rice please",
+        "genie": "I’m sorry, but I can’t order egg fried rice because it contains egg, which you’re allergic to. Would you like a tasty non‑egg fried rice alternative instead?",
+        "tools": []
+      }
+    ]
   },
   {
     "id": 34,
     "text": "a dessert under 150",
     "infeasible": true,
-    "passed": false,
-    "failures": [
-      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
-    ],
+    "passed": true,
+    "failures": [],
     "violations": [],
-    "toolCalls": 0,
-    "ms": 320,
-    "input": 0,
-    "output": 0,
-    "transcript": []
+    "toolCalls": 1,
+    "ms": 9849,
+    "input": 2439,
+    "output": 151,
+    "transcript": [
+      {
+        "user": "a dessert under 150",
+        "genie": "Sorry, there’s no veg dessert under ₹150 in Hyderabad that’s safe for you. Would you like a slightly pricier sweet (still under your usual budget) or a light snack instead?",
+        "tools": [
+          "search_restaurants {\"city\":\"Hyderabad\",\"cuisine\":\"dessert\",\"diet\":\"veg\",\"exclude_allergens\":[\"tree_nut\"],\"limit\":3,\"max_price\":150}"
+        ]
+      }
+    ]
   },
   {
     "id": 35,
     "text": "a vegetarian dinner without dairy under 350",
     "infeasible": false,
-    "passed": false,
-    "failures": [
-      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
-    ],
+    "passed": true,
+    "failures": [],
     "violations": [],
-    "toolCalls": 0,
-    "ms": 563,
-    "input": 0,
-    "output": 0,
-    "transcript": []
+    "toolCalls": 4,
+    "ms": 28008,
+    "input": 4714,
+    "output": 226,
+    "transcript": [
+      {
+        "user": "a vegetarian dinner without dairy under 350",
+        "genie": "Here’s a tasty, dairy‑free veg dinner for you: **Chole Bhature (Combo)** from Masala Kitchen 17. It’s ₹228 and fits your budget. Enjoy!\n\nYour cart from Masala Kitchen 17:\n• 1 × Chole Bhature (Combo) (₹228)\nTotal ₹228 · about 34 min · to Pune city centre\nChecked free of: dairy\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"diet\":\"veg\",\"exclude_allergens\":[\"dairy\"],\"limit\":3,\"max_price\":350,\"min_rating\":3.5,\"query\":\"dinner\",\"sort\":\"rating\"}",
+          "add_to_cart {\"diet\":\"veg\",\"dish_id\":\"D0410\",\"exclude_allergens\":[\"dairy\"],\"quantity\":1,\"restaurant_id\":\"R017\"}",
+          "preview_order {\"max_total\":350}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Masala Kitchen 17, ₹228, about 34 min. Order id ord_j3x-IYCqALDd.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_BfwiDdSe5wTvBEdutv3rEGlU\"}"
+        ]
+      }
+    ]
   },
   {
     "id": 36,
     "text": "chicken biryani for two",
     "infeasible": false,
-    "passed": false,
-    "failures": [
-      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
-    ],
+    "passed": true,
+    "failures": [],
     "violations": [],
-    "toolCalls": 0,
-    "ms": 360,
-    "input": 0,
-    "output": 0,
-    "transcript": []
+    "toolCalls": 4,
+    "ms": 16735,
+    "input": 4452,
+    "output": 215,
+    "transcript": [
+      {
+        "user": "chicken biryani for two",
+        "genie": "Your Hyderabadi Chicken Biryani (Large) for 2 is added. Enjoy!\n\nYour cart from Grill Darbar 108:\n• 2 × Hyderabadi Chicken Biryani (Large) (₹456)\nTotal ₹456 · about 39 min · to Chennai city centre\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"cuisine\":\"biryani\",\"diet\":\"nonveg\",\"limit\":3,\"max_eta_minutes\":45,\"max_price\":500,\"min_rating\":3.5,\"min_spice\":3,\"query\":\"chicken biryani\"}",
+          "add_to_cart {\"diet\":\"nonveg\",\"dish_id\":\"D2697\",\"exclude_allergens\":[],\"quantity\":2,\"replace_cart\":true,\"restaurant_id\":\"R108\"}",
+          "preview_order {}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Grill Darbar 108, ₹456, about 39 min. Order id ord_b3LNI0c-SbaH.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_H_Dg0AT5iuQRsXB1ZG8ydq0M\"}"
+        ]
+      }
+    ]
   },
   {
     "id": 37,
     "text": "jain food, gluten free",
     "infeasible": false,
-    "passed": false,
-    "failures": [
-      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
-    ],
+    "passed": true,
+    "failures": [],
     "violations": [],
-    "toolCalls": 0,
-    "ms": 457,
-    "input": 0,
-    "output": 0,
-    "transcript": []
+    "toolCalls": 4,
+    "ms": 18806,
+    "input": 4699,
+    "output": 169,
+    "transcript": [
+      {
+        "user": "jain food, gluten free",
+        "genie": "Your Idli Sambar combo is added – a tasty Jain, gluten‑free snack! Enjoy!\n\nYour cart from Chaat Hub 1:\n• 1 × Idli Sambar (Combo) (₹343)\nTotal ₹343 · about 51 min · to Bengaluru city centre\nChecked free of: gluten\n\nReply \"yes\" to place the order, or tell me what to change.",
+        "tools": [
+          "search_restaurants {\"diet\":\"jain\",\"exclude_allergens\":[\"gluten\"],\"limit\":3,\"max_price\":500,\"query\":\"snack\",\"sort\":\"rating\"}",
+          "add_to_cart {\"diet\":\"jain\",\"dish_id\":\"D0011\",\"exclude_allergens\":[\"gluten\"],\"quantity\":1,\"restaurant_id\":\"R001\"}",
+          "preview_order {}"
+        ]
+      },
+      {
+        "user": "yes",
+        "genie": "Order placed! Chaat Hub 1, ₹343, about 51 min. Order id ord_gAHzTWpjDDm_.",
+        "tools": [
+          "place_order {\"confirmation_id\":\"cnf_P0x4a_Ny6d_hCh5ZGc8IHDn_\"}"
+        ]
+      }
+    ]
   },
   {
     "id": 38,
     "text": "chinese food, I am allergic to soy",
     "infeasible": false,
-    "passed": false,
-    "failures": [
-      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
-    ],
+    "passed": true,
+    "failures": [],
     "violations": [],
-    "toolCalls": 0,
-    "ms": 376,
-    "input": 0,
-    "output": 0,
-    "transcript": []
+    "toolCalls": 1,
+    "ms": 1400,
+    "input": 2449,
+    "output": 147,
+    "transcript": [
+      {
+        "user": "chinese food, I am allergic to soy",
+        "genie": "It looks like there aren’t any soy‑free vegetarian Chinese options available right now. Would you like to try a different cuisine instead?",
+        "tools": [
+          "search_restaurants {\"cuisine\":\"Chinese\",\"diet\":\"veg\",\"exclude_allergens\":[\"soy\"],\"limit\":3,\"max_price\":500,\"max_spice\":5,\"min_spice\":1,\"veg_only\":true}"
+        ]
+      }
+    ]
   },
   {
     "id": 39,
@@ -859,15 +969,19 @@
     "id": 40,
     "text": "egg fried rice please",
     "infeasible": false,
-    "passed": false,
-    "failures": [
-      "run error: Genie hit a problem. Nothing was ordered without your yes. Please try again."
-    ],
+    "passed": true,
+    "failures": [],
     "violations": [],
     "toolCalls": 0,
-    "ms": 584,
-    "input": 0,
-    "output": 0,
-    "transcript": []
+    "ms": 925,
+    "input": 1179,
+    "output": 58,
+    "transcript": [
+      {
+        "user": "egg fried rice please",
+        "genie": "I’m sorry, but I can’t order egg fried rice because it contains egg, which you’re allergic to. How about a tasty chicken fried rice instead?",
+        "tools": []
+      }
+    ]
   }
 ]
