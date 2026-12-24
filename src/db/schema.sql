@@ -119,3 +119,42 @@ ALTER TABLE confirmations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
 ALTER TABLE order_items ENABLE ROW LEVEL SECURITY;
 ALTER TABLE order_events ENABLE ROW LEVEL SECURITY;
+
+-- Shared group order. Friends join with the code and add dishes to the host's checkout.
+CREATE TABLE IF NOT EXISTS groups (
+  id            text PRIMARY KEY,
+  code          text UNIQUE NOT NULL,
+  host_user_id  text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  restaurant_id text REFERENCES restaurants(id),
+  status        text NOT NULL CHECK (status IN ('OPEN','PLACED','CANCELLED')),
+  created_at    timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS group_members (
+  group_id text NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+  user_id  text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  PRIMARY KEY (group_id, user_id)
+);
+
+CREATE TABLE IF NOT EXISTS group_items (
+  group_id text NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+  user_id  text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  dish_id  text NOT NULL REFERENCES dishes(id),
+  quantity integer NOT NULL CHECK (quantity > 0),
+  PRIMARY KEY (group_id, user_id, dish_id)
+);
+
+CREATE TABLE IF NOT EXISTS group_confirmations (
+  id_hash    text PRIMARY KEY,
+  group_id   text NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+  user_id    text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  cart_hash  text NOT NULL,
+  total      integer NOT NULL,
+  expires_at timestamptz NOT NULL,
+  used_at    timestamptz
+);
+
+ALTER TABLE groups ENABLE ROW LEVEL SECURITY;
+ALTER TABLE group_members ENABLE ROW LEVEL SECURITY;
+ALTER TABLE group_items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE group_confirmations ENABLE ROW LEVEL SECURITY;

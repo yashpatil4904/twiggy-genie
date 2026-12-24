@@ -3,11 +3,12 @@ import { createRoot } from "react-dom/client";
 import { api } from "./api";
 import { Auth, ProfileFields, type Profile } from "./Auth";
 import { Chat } from "./Chat";
+import { GroupPage } from "./Group";
 import "./styles.css";
 
 const STEPS = ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"];
 
-function Cart({ cart, onChange }: { cart: any; onChange: (cart: any) => void }) {
+function Cart({ cart, onChange, onGroup }: { cart: any; onChange: (cart: any) => void; onGroup: () => void }) {
   return (
     <section className="card">
       <h3>Cart</h3>
@@ -29,6 +30,7 @@ function Cart({ cart, onChange }: { cart: any; onChange: (cart: any) => void }) 
           {cart.warnings.map((w: string) => <p key={w} className="warning">{w}</p>)}
         </>
       )}
+      <button className="ghost" onClick={onGroup}>Start group order</button>
     </section>
   );
 }
@@ -97,6 +99,7 @@ function App() {
   const [cart, setCart] = useState<any>(null);
   const [orders, setOrders] = useState<any[]>([]);
   const [tracking, setTracking] = useState<{ order_id: string; status: string }>();
+  const [weather, setWeather] = useState<string>();
 
   const refresh = useCallback(async () => {
     const [c, o] = await Promise.all([api("/cart"), api("/orders")]);
@@ -111,6 +114,7 @@ function App() {
   useEffect(() => {
     if (!user) return;
     void refresh();
+    api("/suggestions").then((s) => setWeather(`${s.suggestion} (${s.summary}, ${Math.round(s.temperature_c)}°C)`), () => {});
     const stream = new EventSource("/api/orders/stream"); // live order tracking
     stream.onmessage = (e) => {
       const event = JSON.parse(e.data);
@@ -121,8 +125,21 @@ function App() {
     return () => stream.close();
   }, [user?.id, refresh]);
 
+  const groupCode = location.pathname.match(/^\/g\/([^/]+)/)?.[1];
+
   if (user === undefined) return null;
   if (!user) return <Auth onDone={setUser} />;
+  if (groupCode) {
+    return (
+      <>
+        <header>
+          <h1>Genie <span>by Twiggy</span></h1>
+          <a className="link" href="/">Back to chat</a>
+        </header>
+        <GroupPage code={groupCode} user={user} />
+      </>
+    );
+  }
   const last = orders.find((o) => o.status !== "CANCELLED");
   return (
     <>
@@ -132,9 +149,16 @@ function App() {
         <button className="link" onClick={async () => { await api("/auth/logout", "POST"); location.reload(); }}>Log out</button>
       </header>
       <main>
-        <Chat tracking={tracking} onCart={setCart} onOrder={() => void refresh()} usual={last && `my usual from ${last.restaurant_name}`} />
+        <Chat weather={weather} tracking={tracking} onCart={setCart} onOrder={() => void refresh()} usual={last && `my usual from ${last.restaurant_name}`} />
         <aside>
-          <Cart cart={cart} onChange={setCart} />
+          <Cart
+            cart={cart}
+            onChange={setCart}
+            onGroup={async () => {
+              const group = await api("/groups", "POST");
+              location.href = `/g/${group.code}`;
+            }}
+          />
           <Orders orders={orders} refresh={() => void refresh()} />
           <Settings user={user} onSaved={(u) => { setUser(u); void refresh(); }} />
         </aside>

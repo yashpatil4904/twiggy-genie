@@ -8,7 +8,9 @@ import { connectMcp } from "./agent/mcpClient.ts";
 import { addToCart, removeFromCart, viewCart } from "./commerce/cart.ts";
 import { getMenu, searchRestaurants } from "./commerce/catalog.ts";
 import { CommerceError } from "./commerce/errors.ts";
+import { addGroupItem, createGroup, joinGroup, placeGroup, previewGroup, viewGroup } from "./commerce/groups.ts";
 import { cancelOrder, orderEvents, orderHistory, placeOrder, previewOrder, trackOrder } from "./commerce/orders.ts";
+import { weatherForCity } from "./commerce/weather.ts";
 import * as users from "./commerce/users.ts";
 import { config } from "./config.ts";
 import type { Db } from "./db/db.ts";
@@ -149,6 +151,30 @@ export function createApp(deps: { db: Db; llm: Llm | null; mcpUrl: () => string 
     res.on("close", () => orderEvents.off(userId, send));
     send({ type: "ready" });
   });
+  api.get("/suggestions", auth, async (_req, res) => {
+    res.json(await weatherForCity(me(res).city));
+  });
+
+  api.post("/groups", auth, async (_req, res) => {
+    res.status(201).json(await createGroup(db, me(res)));
+  });
+  api.post("/groups/:code/join", auth, async (req, res) => {
+    res.json(await joinGroup(db, me(res), String(req.params.code)));
+  });
+  api.get("/groups/:code", auth, async (req, res) => {
+    res.json(await viewGroup(db, me(res), String(req.params.code)));
+  });
+  api.post("/groups/:code/items", auth, async (req, res) => {
+    const body = z.object({ dish_id: z.string(), quantity: z.number().int().min(1).max(50).optional() }).parse(req.body);
+    res.json(await addGroupItem(db, me(res), String(req.params.code), body.dish_id, body.quantity ?? 1));
+  });
+  api.post("/groups/:code/preview", auth, async (req, res) => {
+    res.json(await previewGroup(db, me(res), String(req.params.code), req.body?.acknowledge_high_value === true));
+  });
+  api.post("/groups/:code/place", auth, async (req, res) => {
+    res.status(201).json(await placeGroup(db, me(res), String(req.params.code), String(req.body?.confirmation_id ?? "")));
+  });
+
   api.get("/orders/:id", auth, async (req, res) => void res.json(await trackOrder(db, me(res), String(req.params.id))));
   api.post("/orders/:id/cancel", auth, async (req, res) => {
     res.json(await cancelOrder(db, me(res), String(req.params.id)));
@@ -189,7 +215,14 @@ export function createApp(deps: { db: Db; llm: Llm | null; mcpUrl: () => string 
   app.get("/healthz", (_req, res) => void res.json({ ok: true }));
 
   const web = fileURLToPath(new URL("../web/dist", import.meta.url));
-  if (existsSync(web)) app.use(express.static(web));
+  if (existsSync(web)) {
+    app.use(express.static(web));
+    app.use((req, res, next) => {
+      if (req.method !== "GET" || req.path.startsWith("/api") || req.path.startsWith("/mcp") || req.path === "/healthz")
+        return next();
+      res.sendFile("index.html", { root: web });
+    });
+  }
 
   app.use((error: any, _req: Request, res: Response, next: NextFunction) => {
     if (res.headersSent) return next(error);

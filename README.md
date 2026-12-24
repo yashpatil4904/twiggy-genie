@@ -147,9 +147,48 @@ Streaming chat, expandable tool-call trace, live cart panel, live order status (
 
 Multi-turn edits such as “make it two” work when a cart exists. Vague first messages (“something nice”) get one clarifying question.
 
-Also present: “your usual” from past orders, voice in/out in Chrome or Edge, Hinglish phrasing, time-of-day suggestions.
+Also present: “your usual” from past orders, voice in/out in Chrome or Edge, Hinglish phrasing, time-of-day and weather suggestions, and group orders.
 
-Not built: group orders from a shared link, weather-based suggestions.
+### Group orders
+
+1. Sign in and click **Start group order**.
+2. Share the `/g/<code>` link.
+3. Each friend signs in, opens the link, and adds dishes. A dish is rejected if it breaks **that friend’s** diet or allergens.
+4. Only the host can preview and place. Placement still needs a confirmation id from preview.
+
+### Weather suggestions
+
+`GET /api/suggestions` reads current weather for the user’s city from Open-Meteo and returns a suggestion chip in Genie. Rain, heat and cold change the suggestion. If the weather request fails, the chip falls back to time of day.
+
+## Test logins
+
+These accounts are created on startup. They are demo fixtures, not production secrets.
+
+| Email | Password | Profile |
+|---|---|---|
+| `asha@twiggy.test` | `TwiggyDemo1!` | Bengaluru, veg, peanut allergy, budget ₹500 |
+| `rohan@twiggy.test` | `TwiggyDemo1!` | Bengaluru, nonveg, no allergens, budget ₹500 |
+
+Automated tests should use `POST /api/eval/token` instead. That creates a fresh isolated user every time.
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| Sign up, log in, profile | Done |
+| Commerce search, ETA, cart, order lifecycle | Done |
+| MCP tools with confirmation id | Done |
+| Genie chat, clarifying questions, preview then yes | Done |
+| Code guardrails | Done |
+| Eval script and results | Done, 40/40 |
+| Streaming tool trace | Done |
+| Usual-order memory | Done |
+| Live order tracking | Done |
+| Voice in and out | Done |
+| Hinglish | Done |
+| Time-of-day suggestions | Done |
+| Weather suggestions | Done |
+| Group orders from a shared link | Done |
 
 ## Run locally
 
@@ -159,7 +198,7 @@ Needs Node 22 or newer.
 npm install
 ```
 
-Create `.env` (this file is gitignored):
+Copy `.env.example` to `.env` (`.env` is gitignored) and fill in secrets:
 
 ```env
 PORT=3000
@@ -279,4 +318,18 @@ Chat sessions are in memory. Run one instance.
 | M5 Guardrails | Commerce layer and Genie code, not only the prompt |
 | M6 Evals | `npm run eval`, results above |
 | G1–G3 | Streaming trace, usual-order memory, live tracking |
-| Bonus | Voice, Hinglish, time-of-day suggestions |
+| Bonus | Voice, Hinglish, time-of-day and weather suggestions, group orders |
+
+## AI usage log
+
+This project was built with Cursor (Grok). The assistant wrote the commerce API, MCP server, Genie agent, web UI, tests, eval harness, and docs. The author reviewed the design, supplied the Groq key and Supabase database, deployed to Render, and asked for the confirmation flow, guardrails, and README to stay aligned with the assignment.
+
+AI was used for:
+
+- Scaffolding and implementation of the three required pieces
+- Debugging eval failures (search stop-words, outlet numbers, Groq rate limits)
+- Deployment diagnosis (Render cannot reach Supabase’s IPv6 direct host)
+
+AI was not used to invent eval scores. The numbers in this README come from `npm run eval`.
+
+Secrets (`LLM_API_KEY`, database password) live only in local `.env` and in the host’s environment. They are not committed.

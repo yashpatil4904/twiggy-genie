@@ -30,13 +30,13 @@ function summary(t: Trace) {
   return "done";
 }
 
-function suggestions(usual?: string) {
+function suggestions(usual?: string, weather?: string) {
   const hour = new Date().getHours();
   const meal = hour < 11 ? "a South Indian breakfast" : hour < 16 ? "something for lunch under ₹300" : hour < 19 ? "a street food snack under ₹200" : "a spicy dinner that arrives in 30 minutes";
-  return [...(usual ? [usual] : []), meal, "a dessert under ₹150", "kuch teekha mangao, 300 ke andar"];
+  return [...(usual ? [usual] : []), ...(weather ? [weather] : []), meal, "a dessert under ₹150", "kuch teekha mangao, 300 ke andar"];
 }
 
-export function Chat({ onCart, onOrder, usual, tracking }: { onCart: (cart: any) => void; onOrder: () => void; usual?: string; tracking?: { order_id: string; status: string } }) {
+export function Chat({ onCart, onOrder, usual, tracking, weather }: { onCart: (cart: any) => void; onOrder: () => void; usual?: string; tracking?: { order_id: string; status: string }; weather?: string }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -93,8 +93,18 @@ export function Chat({ onCart, onOrder, usual, tracking }: { onCart: (cart: any)
   const listen = () => {
     const recognition = new Recognition();
     recognition.lang = "en-IN";
-    recognition.onresult = (e: any) => void send(e.results[0][0].transcript, true);
-    recognition.onend = () => setListening(false);
+    recognition.interimResults = false;
+    recognition.continuous = false;
+    let spoken = "";
+    recognition.onresult = (e: any) => {
+      // Chrome can fire onresult more than once. Keep only the latest final transcript.
+      const last = e.results[e.results.length - 1];
+      if (last?.isFinal) spoken = last[0].transcript;
+    };
+    recognition.onend = () => {
+      setListening(false);
+      if (spoken.trim()) void send(spoken, true);
+    };
     recognition.onerror = () => setListening(false);
     speechSynthesis?.cancel();
     setListening(true);
@@ -107,7 +117,7 @@ export function Chat({ onCart, onOrder, usual, tracking }: { onCart: (cart: any)
         {messages.length === 0 && (
           <div className="empty">
             <h2>What should I order?</h2>
-            {suggestions(usual).map((s) => <button key={s} className="chip" onClick={() => void send(s)}>{s}</button>)}
+            {suggestions(usual, weather).map((s) => <button key={s} className="chip" onClick={() => void send(s)}>{s}</button>)}
           </div>
         )}
         {messages.map((m, i) => (
