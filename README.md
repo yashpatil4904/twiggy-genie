@@ -143,7 +143,7 @@ All tools have typed input and output schemas. Cart and order tools only see the
 
 | Tool | Role |
 |---|---|
-| `search_restaurants` | Open restaurants in the user's city. Filters: dish/restaurant query, cuisine, veg, price, rating, spice, delivery ETA. Returns only dishes safe for that user. |
+| `search_restaurants` | Open restaurants in the user's city. Filters: dish/restaurant query, cuisine, veg, price, rating, spice, delivery ETA. Returns only dishes safe for that user. A dish word such as `dosa` matches dish names. A restaurant search needs an outlet number or at least two words from the name, so `dosa` does not return every dish at `Dosa Junction`. |
 | `get_menu` | Safe dishes, plus blocked dishes with reasons. |
 | `add_to_cart` | Add a dish. One restaurant per cart. Rejects allergen/diet violations, closed restaurants, and other cities. |
 | `view_cart` | Cart, total, ETA, warnings. |
@@ -174,7 +174,7 @@ Delivery ETA = slowest dish `prep_minutes` + travel time from restaurant lat/lng
 
 Streaming chat, expandable tool-call trace, live cart panel, live order status (SSE).
 
-Multi-turn edits such as “make it two” work when a cart exists. Vague first messages (“something nice”) get one clarifying question.
+Multi-turn edits such as “make it two”, “one more” and “double it” are applied in code when the cart has one dish. If that change pushes the total above a limit stated in the chat, the cart keeps the new quantity, Genie says the order is over the limit, and nothing is placed. Vague first messages (“something nice”) get one clarifying question.
 
 Also present: “your usual” from past orders, voice in/out in Chrome or Edge, Hinglish phrasing, time-of-day and weather suggestions, and group orders.
 
@@ -205,9 +205,9 @@ Automated tests should use `POST /api/eval/token` instead. That creates a fresh 
 | Feature | Status |
 |---|---|
 | Sign up, log in, profile | Done |
-| Commerce search, ETA, cart, order lifecycle | Done |
+| Commerce search, ETA, cart, order lifecycle | Done. Dish-word search returns matching dishes only |
 | MCP tools with confirmation id | Done |
-| Genie chat, clarifying questions, preview then yes | Done |
+| Genie chat, clarifying questions, preview then yes | Done. Quantity edits stay in the cart when they exceed a stated limit |
 | Code guardrails | Done |
 | Eval script and results | Done, 40/40 |
 | Streaming tool trace | Done |
@@ -311,6 +311,8 @@ Failures found while building, then fixed:
 
 - Intent 7 failed because search treated `"dinner"` as a dish name and returned nothing. Meal and mood words are now ignored.
 - Intent 6 failed because `"Spice House 7"` did not match restaurant `R007`. Single-digit outlet numbers were dropped from search terms. They are kept now, and Genie handles `order from …` in code.
+- A live check found that searching `dosa` returned paratha and sweets from restaurants named `Dosa Junction`. A single dish word is now matched against dish names, and restaurant-name search needs an outlet number or at least two words.
+- A live check found that `make it two` after `under 400` put the cart back to one dish, while the reply still said the quantity had changed. Quantity edits are now applied in code. If the new total is over the stated limit, the cart keeps that quantity and nothing is ordered.
 
 ## Deploy
 
@@ -341,9 +343,9 @@ Chat sessions are in memory. Run one instance.
 | Item | Where |
 |---|---|
 | M1 Auth and profile | Sign up / log in; diet, allergens, budget, address |
-| M2 Commerce API | Search, ETA, menus, carts, order lifecycle, closed restaurants |
+| M2 Commerce API | Search, ETA, menus, carts, order lifecycle, closed restaurants. A dish query returns dishes with that name |
 | M3 MCP | `/mcp`, bearer token, typed tools, confirmation id required |
-| M4 Genie | Same MCP tools, multi-turn, one clarifying question, preview then “yes” |
+| M4 Genie | Same MCP tools, multi-turn quantity edits, one clarifying question, preview then “yes” |
 | M5 Guardrails | Commerce layer and Genie code, not only the prompt |
 | M6 Evals | `npm run eval`, results above |
 | G1–G3 | Streaming trace, usual-order memory, live tracking |
