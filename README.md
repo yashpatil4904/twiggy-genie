@@ -12,6 +12,35 @@ A user can say *“order something spicy under ₹300 that arrives in 30 minutes
 
 Design notes, including why the confirmation id lives in code and how Genie decides to ask versus act, are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## Architecture
+
+```
+Claude / Cursor / Inspector ---- MCP + bearer token ----+
+                                                        |
+Genie web app -- /api/chat (SSE) --> Genie agent -------+--> MCP server /mcp
+       |                                              |
+       +---------------- REST -----------------------> Commerce API /api
+                                                        |
+                                                        v
+                                                 Commerce rules
+                                                        |
+                                                        v
+                                                   Postgres
+
+Genie agent ---- tool calls ----> Groq
+Order simulator ----------------> Postgres
+```
+
+```
+users 1---* tokens
+users 1---1 carts 1---* cart_items *---1 dishes *---1 restaurants
+users 1---* orders 1---* order_items
+users 1---* groups 1---* group_members
+groups 1---* group_items
+```
+
+Genie does not talk to the database. It calls the same `/mcp` tools as an external assistant, using the signed-in user's token.
+
 ## Live deployment
 
 | What | URL |
