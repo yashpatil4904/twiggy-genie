@@ -102,10 +102,13 @@ export async function searchRestaurants(db: Queryable, user: User, f: SearchFilt
     if (f.min_rating !== undefined && r.rating < f.min_rating) continue;
     const km = distanceKm(user.lat, user.lng, r.lat, r.lng);
     const lowerName = r.name.toLowerCase();
+    // One dish word such as "dosa" is not a restaurant search, even when a name is "Dosa Junction".
+    // Restaurant search needs an outlet number or at least two words. A bare outlet number still
+    // matches, which is how "Spice House 7" finds the outlet numbered 7.
+    const restaurantQuery = terms.length >= 2 || (terms.length === 1 && /^\d+$/.test(terms[0]));
     const nameMatch =
-      terms.length > 0 &&
+      restaurantQuery &&
       (terms.every((t) => lowerName.includes(t)) ||
-        // "Spice House 7" vs "Dosa Junction 7": trailing outlet numbers are a strong signal.
         (terms.some((t) => /^\d+$/.test(t)) &&
           terms.filter((t) => /^\d+$/.test(t) && new RegExp(`\\b${t}\\b`).test(lowerName)).length >= 1));
 

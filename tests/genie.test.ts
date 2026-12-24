@@ -92,6 +92,19 @@ describe("Genie", () => {
     expect(await c.orders()).toHaveLength(1);
   });
 
+  it("applies make it two in code and keeps the cart when that breaks a stated limit", async () => {
+    const c = await chat({ diet: "veg", allergens: [], budget: 500 });
+    const dish = findDish((d) => d.veg_type === "veg" && d.allergens.length === 0 && d.price > 200 && d.price <= 400);
+    await c.say(`order ${dish.name} under ${dish.price + 10}`, scripted(["add_to_cart", { dish_id: dish.id }], "Added."));
+    const edited = await c.say("make it two", scripted("I should not need the model."));
+    expect(edited.llmCalls).toBe(0);
+    expect(edited.reply).toMatch(/above your limit|Nothing was ordered/i);
+    const cart = c.events.filter((e) => e.type === "cart").at(-1);
+    expect(cart).toMatchObject({ type: "cart", cart: { items: [{ dish_id: dish.id, quantity: 2 }] } });
+    await c.say("yes");
+    expect(await c.orders()).toHaveLength(0);
+  });
+
   it("asks one question for a vague request without calling the model", async () => {
     const c = await chat();
     const turn = await c.say("something nice", scripted());

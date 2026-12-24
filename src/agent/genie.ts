@@ -1,5 +1,5 @@
 import { dishViolations } from "../commerce/safety.ts";
-import { clarifyingQuestion, isNo, isYes, parseConstraints, type Constraints } from "./constraints.ts";
+import { clarifyingQuestion, isNo, isYes, parseConstraints, quantityEdit, type Constraints } from "./constraints.ts";
 import type { ChatMessage, Llm, ToolCall, ToolSpec } from "./llm.ts";
 import type { ToolBox, ToolResult } from "./mcpClient.ts";
 
@@ -300,6 +300,34 @@ export async function runTurn(options: {
     say(`I removed ${item.name} from your cart (${problems.join(", ")}).`);
   }
   const baseline = await tools.call("view_cart", {});
+
+  // Quantity edits are applied here so "make it two" cannot be undone by the model
+  // when the new total crosses a limit the user already stated.
+  const edit = quantityEdit(text);
+  if (edit) {
+    if (!baseline.data.items.length) {
+      say("Your cart is empty, so I'm not sure what to change. Which dish would you like?");
+      return finish();
+    }
+    if (baseline.data.items.length > 1) {
+      say("Your cart has more than one dish. Which one should I change?");
+      return finish();
+    }
+    const item = baseline.data.items[0];
+    const quantity = edit.kind === "more" ? item.quantity + 1 : edit.kind === "double" ? item.quantity * 2 : edit.quantity;
+    const updated = await call(
+      "add_to_cart",
+      enforce("add_to_cart", { dish_id: item.dish_id, quantity, set_quantity: true }, session.constraints),
+    );
+    if (!updated.ok) {
+      say(updated.data.message ?? "I couldn't change that quantity.");
+      return finish();
+    }
+    const preview = await offer();
+    if (!preview.ok)
+      say(`The cart is updated, but ${preview.data.message}. Nothing was ordered. Tell me a higher limit, or what to change.`);
+    return finish();
+  }
 
   if (!llm) {
     say("Genie has no language model configured. Set LLM_API_KEY and LLM_MODEL on the server.");

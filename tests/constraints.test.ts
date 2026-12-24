@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clarifyingQuestion, isNo, isYes, parseConstraints } from "../src/agent/constraints.ts";
+import { clarifyingQuestion, isNo, isYes, parseConstraints, quantityEdit } from "../src/agent/constraints.ts";
 
 const parse = (text: string) => parseConstraints(text).constraints;
 
@@ -53,5 +53,13 @@ describe("reading constraints from text", () => {
     expect(clarifyingQuestion("get me a light jain lunch", fresh)).toBeNull();
     expect(clarifyingQuestion("a dessert under 150", fresh)).toBeNull();
     expect(clarifyingQuestion("make it two", { hasCart: true, hasHistory: true })).toBeNull();
+  });
+
+  it("reads plain quantity edits", () => {
+    expect(quantityEdit("make it two")).toEqual({ kind: "set", quantity: 2 });
+    expect(quantityEdit("Make it 3.")).toEqual({ kind: "set", quantity: 3 });
+    expect(quantityEdit("one more")).toEqual({ kind: "more" });
+    expect(quantityEdit("double it")).toEqual({ kind: "double" });
+    expect(quantityEdit("yes but make it two")).toBeNull();
   });
 });

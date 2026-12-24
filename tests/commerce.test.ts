@@ -91,6 +91,14 @@ describe("restaurants and ETA", () => {
     expect(found.restaurants.some((r) => r.restaurant_id === "R007")).toBe(true);
   });
 
+  it("does not treat a dish word as a restaurant-name search", async () => {
+    const { user } = await server.user({ diet: "veg" });
+    const found = await searchRestaurants(server.db, user, { query: "dosa", limit: 20 });
+    const dishesFound = found.restaurants.flatMap((r) => r.matching_dishes);
+    expect(dishesFound.length).toBeGreaterThan(0);
+    expect(dishesFound.every((d) => d.name.toLowerCase().includes("dosa"))).toBe(true);
+  });
+
   it("ignores meal and mood words in a search", async () => {
     const { user } = await server.user({ diet: "veg" });
     const found = await searchRestaurants(server.db, user, { query: "spicy vegetarian dinner" });

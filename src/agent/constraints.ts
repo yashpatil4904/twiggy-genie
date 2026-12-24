@@ -88,6 +88,20 @@ const NO = /^(?:no|nope|nah|nahi|cancel|stop|don'?t(?: order| place it)?|not now
 export const isYes = (text: string) => YES.test(text.trim());
 export const isNo = (text: string) => NO.test(text.trim());
 
+const QUANTITY_WORDS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+
+/** Plain cart edits that code can apply without asking the model. */
+export function quantityEdit(text: string): { kind: "set"; quantity: number } | { kind: "more" } | { kind: "double" } | null {
+  const t = text.trim().toLowerCase().replace(/[.!]+$/, "");
+  if (/^(please\s+)?double (it|that|them)$/.test(t)) return { kind: "double" };
+  if (/^(please\s+)?(?:add )?(?:one|1) more$/.test(t)) return { kind: "more" };
+  const match = /^(please\s+)?make (?:it|that|them) (one|two|three|four|five|\d{1,2})$/.exec(t);
+  if (!match) return null;
+  const quantity = QUANTITY_WORDS[match[2]] ?? Number(match[2]);
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 50) return null;
+  return { kind: "set", quantity };
+}
+
 const FILLER = new Set(
   ("order get me i want need would like to eat something anything some nice good tasty yummy great food please pls hi hello hey " +
     "am im m hungry can you a an the for now today kuch accha achha khana mangao mangwao chahiye do de bhook lagi hai whatever surprise").split(" "),
